@@ -25,20 +25,26 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Gradle 8.9 (No wrapper JAR required)
+      - name: Setup Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Configure Optional Firebase google-services.json
-        if: ${{ secrets.GOOGLE_SERVICES_JSON != '' }}
+      - name: Configure Optional Firebase & Keystore
+        id: secrets_check
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
         run: |
-          echo "${{ secrets.GOOGLE_SERVICES_JSON }}" | base64 --decode > app/google-services.json
-
-      - name: Configure Optional Release Keystore
-        if: ${{ secrets.SIGNING_KEYSTORE_BASE64 != '' }}
-        run: |
-          echo "${{ secrets.SIGNING_KEYSTORE_BASE64 }}" | base64 --decode > release.jks
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            echo "$GOOGLE_SERVICES_JSON" | base64 --decode > app/google-services.json
+          fi
+          if [ -n "$SIGNING_KEYSTORE_BASE64" ]; then
+            echo "$SIGNING_KEYSTORE_BASE64" | base64 --decode > release.jks
+            echo "has_keystore=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_keystore=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Run Unit Tests
         env:
@@ -55,7 +61,7 @@ jobs:
         run: gradle assembleDebug --stacktrace
 
       - name: Build Release APK (when keystore secret is provided)
-        if: ${{ secrets.SIGNING_KEYSTORE_BASE64 != '' }}
+        if: steps.secrets_check.outputs.has_keystore == 'true'
         env:
           NEWS_API_KEY: ${{ secrets.NEWS_API_KEY }}
           BACKEND_BASE_URL: ${{ secrets.BACKEND_BASE_URL }}
@@ -74,7 +80,7 @@ jobs:
           if-no-files-found: error
 
       - name: Upload Release APK Artifact
-        if: ${{ secrets.SIGNING_KEYSTORE_BASE64 != '' }}
+        if: steps.secrets_check.outputs.has_keystore == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: CampusWire-release-apk
