@@ -1,0 +1,5 @@
+-keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
+-keep class com.globaledunews.data.remote.** { *; }
+-keep class com.globaledunews.data.local.entity.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**

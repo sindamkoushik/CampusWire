@@ -1,0 +1,24 @@
+{
+  "_comment": "OPTIONAL: Replace this template by downloading your real google-services.json from Firebase Console and saving it as app/google-services.json (gitignored), or base64-encode it into the GitHub Secret GOOGLE_SERVICES_JSON. Do NOT commit fake keys.",
+  "project_info": {
+    "project_number": "YOUR_PROJECT_NUMBER",
+    "project_id": "YOUR_PROJECT_ID",
+    "storage_bucket": "YOUR_PROJECT_ID.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "YOUR_MOBILESDK_APP_ID",
+        "android_client_info": {
+          "package_name": "com.globaledunews"
+        }
+      },
+      "api_key": [
+        {
+          "current_key": "YOUR_FIREBASE_API_KEY"
+        }
+      ]
+    }
+  ],
+  "configuration_version": "1"
+}

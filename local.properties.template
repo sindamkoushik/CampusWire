@@ -1,0 +1,12 @@
+# Copy this file to local.properties (which is gitignored) and fill in your values.
+# NEVER commit real API keys or keystore passwords to version control.
+sdk.dir=/path/to/your/Android/Sdk
+
+# Optional: NewsAPI.org key (leave blank to use direct RSS/Atom feeds only)
+NEWS_API_KEY=
+
+# Optional: Self-hosted FastAPI backend base URL (e.g. https://api.yourdomain.com/)
+BACKEND_BASE_URL=
+
+# Optional: Contact email for user source submissions and feedback
+FEEDBACK_EMAIL=editorial@example.org

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CampusWire</string>
+    <string name="channel_breaking_name">Breaking News</string>
+    <string name="channel_breaking_desc">Urgent campus safety notices, closures, and major exam or policy updates.</string>
+    <string name="channel_digest_name">Daily Digest</string>
+    <string name="channel_digest_desc">Daily roundup of top verified education stories.</string>
+    <string name="channel_policy_name">Policy Alerts</string>
+    <string name="channel_policy_desc">Updates from education ministries, regulators, and accreditation bodies.</string>
+</resources>
